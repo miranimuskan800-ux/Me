@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sanskar 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255,255,255,0.7);
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    z-index: 10;
+}
+
+h1 {
+    color: #e6005c;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #ff4d6d;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+button {
+    padding: 14px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+#forever {
+    background: #c9184a;
+    color: white;
+}
+
+#no {
+    background: #ddd;
+}
+
+.result {
+    color: white;
+    text-align: center;
+    font-size: 26px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Hey Sanskar 💕</h1>
+    <h2>Will you be my Valentine?</h2>
+
+    <button id="yes" onclick="yesClick()">Yes 💖</button>
+    <button id="forever" onclick="foreverClick()">Forever 💍</button>
+    <button id="no" onclick="noClick()">No 🙈</button>
+</div>
+
+<script>
+// Floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}, 300);
+
+function yesClick() {
+    document.getElementById("card").innerHTML = `
+        <div class="result">
+            💖 Yay Sanskar! 💖<br><br>
+            You just made my heart smile ❤️
+        </div>
+    `;
+}
+
+function foreverClick() {
+    document.getElementById("card").innerHTML = `
+        <div class="result">
+            💍 FOREVER, Sanskar 💍<br><br>
+            Every day. Every heartbeat. ❤️<br>
+            Always you. 💕
+        </div>
+    `;
+}
+
+function noClick() {
+    const no = document.getElementById("no");
+    no.style.position = "absolute";
+    no.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    no.style.top = Math.random() * (window.innerHeight - 100) + "px";
+}
+</script>
+
+</body>
+</html>
